@@ -22,7 +22,6 @@
 :root{color-scheme:dark;--glass:rgba(0,0,0,.45);--line:rgba(255,255,255,.14)}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;background:#050505;color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
-body.no-scroll{overflow:hidden}
 .bg{position:fixed;inset:0;z-index:-2;background:#050505 url(https://s41.ax1x.com/2026/04/03/peYnzut.jpg) center/cover no-repeat}
 .bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -36,11 +35,9 @@ h1{font-size:clamp(28px,8vw,34px);font-weight:600;letter-spacing:3px;text-shadow
 .links{display:flex;flex-direction:column;gap:12px;width:min(350px,100%)}
 .card{--c:#fff;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:11px 18px 11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-size:17px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s,border-color .25s;animation:rise .6s ease backwards;animation-delay:calc(.2s + var(--i)*.07s)}
 .ico{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-size:20px}
-/* 调整了这里的 SVG 样式，以完美显示填充风格的官方图标 */
-.ico svg{width:22px;height:22px;fill:currentColor}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card:active{transform:scale(.98)}
-@media(hover:hover){.card:hover{transform:translateY(-3px);background:rgba(0,0,0,.62);border-color:var(--c)}}
-.featured{display:block;width:min(350px,100%);margin-top:20px;padding:14px 22px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:14px;color:#ffd700;font-size:17px;font-weight:500;text-align:center;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,background .25s;animation:rise .6s .5s ease backwards}
+@media(hover:hover){.card:hover{transform:translateY(-3px);background:rgba(0,0,0,.62);border-color:var(--c)}}.featured{display:block;width:min(350px,100%);margin-top:20px;padding:14px 22px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);border-radius:14px;color:#ffd700;font-size:17px;font-weight:500;text-align:center;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,background .25s;animation:rise .6s .5s ease backwards}
 @media(hover:hover){.featured:hover{background:rgba(255,215,0,.22);transform:translateY(-2px)}}
 .foot{margin-top:18px;font-size:13px;color:rgba(255,255,255,.6)}
 
@@ -49,247 +46,51 @@ h1{font-size:clamp(28px,8vw,34px);font-weight:600;letter-spacing:3px;text-shadow
 .menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.panel{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 52px);left:12px;z-index:20;width:min(240px,calc(100vw - 24px));padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);visibility:hidden;opacity:0;transform:translateY(-6px);transition:visibility .2s,opacity .2s,transform .2s}
-.panel.open{visibility:visible;opacity:1;transform:translateY(0)}
-.panel a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.88);text-decoration:none;font-size:15px;letter-spacing:1px;transition:background .2s,color .2s}
-.panel a:hover,.panel a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.panel{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 52px);left:12px;z-index:20;width:min(240px,calc(100vw - 24px));padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);visibility:hidden;opacity:0;transform:translateY(-6px);transition:.2s}
+.panel.open{visibility:visible;opacity:1;transform:none}
+.panel button,.panel a{text-decoration:none;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#fff;font-family:inherit;font-size:15px;cursor:pointer}
+@media(hover:hover){.panel button:hover,.panel a:hover{background:rgba(255,255,255,.08)}}
+.panel hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.sw{position:relative;width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,.25);transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-pressed=true] .sw{background:#4cc38a}
+[aria-pressed=true] .sw::after{transform:translateX(16px)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:30;max-width:90vw;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,20,.92);font-size:14px;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-
-/* ---------- 赞助弹窗 ---------- */
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
-.modal.show{opacity:1;visibility:visible}
-.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
-.modal-box{position:relative;width:min(330px,100%);max-height:calc(100dvh - 48px);overflow:auto;padding:22px 20px 16px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(18,18,18,.94);box-shadow:0 24px 64px rgba(0,0,0,.65);text-align:center;transform:translateY(14px) scale(.95);transition:transform .32s cubic-bezier(.2,.9,.3,1.25)}
-.modal.show .modal-box{transform:translateY(0) scale(1)}
-.modal-box h2{font-size:19px;font-weight:600;letter-spacing:6px;text-indent:6px;color:#ffd700;margin-bottom:14px}
-.qr-wrap{position:relative;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);min-height:120px;display:grid;place-items:center}
-.qr{display:block;width:100%;height:auto}
-.qr-fallback{display:none;padding:28px 12px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.6)}
-.modal-tip{margin-top:14px;font-size:12.5px;letter-spacing:1px;color:rgba(255,255,255,.55)}
-.modal-close{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;border:none;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:14px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
-.modal-close:hover{background:rgba(255,255,255,.2);color:#fff}
-
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
-}
+.splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100vh;height:100dvh;border:0;background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:inherit;cursor:pointer;transition:opacity .45s,transform .45s}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.sp-avatar{width:96px;height:96px;border-radius:26px;object-fit:cover;border:2px solid rgba(255,255,255,.35);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.sp-name{font-size:clamp(30px,9vw,40px);font-weight:600;letter-spacing:4px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.sp-hint{font-size:14px;letter-spacing:4px;color:rgba(255,255,255,.7);animation:pulse 2.4s ease-in-out infinite}
+body.locked{overflow:hidden}
+body:not(.ready) .page *{animation-play-state:paused}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media(max-width:520px){.sub{font-size:13px;margin-bottom:24px}.card{font-size:16px}}
 </style>
+<noscript><style>.splash{display:none}body:not(.ready) .page *{animation-play-state:running}</style></noscript>
 </head>
 <body>
-<div class="bg"></div>
+<button class="splash" id="splash" aria-label="进入网站" autofocus>
+  <img class="sp-avatar" src="https://i.postimg.cc/YGF1kzV7/Image-1787996545032-703.jpg" alt="" width="96" height="96">
+  <span class="sp-name">wxhn</span>
+  <span class="sp-hint">点击进入</span>
+</button>
+<div class="bg" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="菜单">
-  <span></span><span></span><span></span>
-</button>
-<nav class="panel" id="menuPanel" aria-label="站内导航">
-  <a href="#top">首页</a>
-  <a href="#" id="sponsorLink">赞助</a>
-  <a href="https://discord.gg/" target="_blank" rel="noopener">Discord</a>
-</nav>
-
-<main class="page" id="top">
-  <img class="avatar" src="https://i.postimg.cc/YGF1kzV7/Image-1787996545032-703.jpg" alt="头像" width="110" height="110">
-
-  <h1>wxhn</h1>
-  <p class="sub">yuan 的个人主页</p>
-
-  <div class="links">
-    <!-- Discord -->
-    <a class="card" style="--i:0;--c:#5865F2" href="https://discord.gg/" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
-      Discord
-    </a>
-    
-    <!-- Steam -->
-    <a class="card" style="--i:1;--c:#66c0f4" href="https://store.steampowered.com/" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M11.979 0C5.678 0 .511 4.86 0 11.022l6.44 2.662a3.59 3.59 0 0 1 2.056-.643c.066 0 .131 0 .197.005l2.859-4.14v-.059c0-2.471 2.01-4.48 4.48-4.48 2.471 0 4.48 2.009 4.48 4.48s-2.009 4.48-4.48 4.48l-.117-.006-4.08 2.913a3.6 3.6 0 0 1-3.542 3.02 3.6 3.6 0 0 1-3.612-3.403L.234 14.68a11.982 11.982 0 0 0 11.745 9.32c6.627 0 12-5.372 12-12S18.606 0 11.979 0zm4.48 5.618a4.865 4.865 0 0 1 4.874 4.866 4.865 4.865 0 0 1-4.874 4.866 4.866 4.866 0 0 1-4.874-4.866 4.866 4.866 0 0 1 4.874-4.866zm0 1.756a3.11 3.11 0 1 0 0 6.22 3.11 3.11 0 0 0 0-6.22zM9.086 14.732a2.182 2.182 0 0 0-3.078.892 2.19 2.19 0 0 0 .32 2.496l-2.7-1.116a2.191 2.191 0 0 1 1.256-2.828l-.003-.013a2.191 2.191 0 0 1 3.824 2.107 2.155 2.155 0 0 0 .381-1.538z"/></svg></span>
-      Steam
-    </a>
-    
-    <!-- Bilibili -->
-    <a class="card" style="--i:2;--c:#fb7299" href="https://space.bilibili.com/" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg></span>
-      Bilibili
-    </a>
-    
-    <!-- YouTube -->
-    <a class="card" style="--i:3;--c:#FF0000" href="https://www.youtube.com/" target="_blank" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
-      YouTube
-    </a>
-  </div>
-
-  <a class="featured" href="#" id="featuredSponsor">☕ 赞助支持</a>
-
-  <p class="foot">© 2026 wxhn</p>
-</main>
-
-<!-- ========== 赞助弹窗 ========== -->
-<div class="modal" id="sponsorModal" aria-hidden="true">
-  <div class="modal-mask" data-close></div>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle">
-    <button class="modal-close" type="button" data-close aria-label="关闭">✕</button>
-    <h2 id="sponsorTitle">赞助</h2>
-    <div class="qr-wrap">
-      <img class="qr" id="sponsorImg" src="https://s41.ax1x.com/2026/11/21/pnqGXwT.png" alt="赞助二维码" loading="eager">
-      <p class="qr-fallback">图片加载失败<br>请检查网络或链接</p>
-    </div>
-    <p class="modal-tip">点击空白处关闭</p>
-  </div>
+<button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+<div class="panel" id="panel">
+  <a href="sofree/">sofree</a>
+  <a href="story/">个人故事</a>
+  <a href="ycz/">学校</a>
+  <a href="Download/">下载</a>
+  <hr>
+  <button id="snowBtn" aria-pressed="true">雪花效果<span class="sw"></span></button>
+  <button id="copyBtn">复制页面链接</button>
 </div>
 
-<script>
-(function () {
-  'use strict';
-
-  /* ---------------- 菜单 ---------------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var panel = document.getElementById('menuPanel');
-
-  function closeMenu() {
-    menuBtn.setAttribute('aria-expanded', 'false');
-    panel.classList.remove('open');
-  }
-  menuBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = menuBtn.getAttribute('aria-expanded') === 'true';
-    menuBtn.setAttribute('aria-expanded', String(!open));
-    panel.classList.toggle('open', !open);
-  });
-  document.addEventListener('click', function (e) {
-    if (!panel.classList.contains('open')) return;
-    if (panel.contains(e.target) || menuBtn.contains(e.target)) return;
-    closeMenu();
-  });
-
-  /* ---------------- 赞助弹窗 ---------------- */
-  var modal = document.getElementById('sponsorModal');
-
-  function openModal() {
-    modal.classList.add('show');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
-  }
-  function closeModal() {
-    modal.classList.remove('show');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
-  }
-
-  /* 点击空白（遮罩）或关闭按钮取消 */
-  modal.addEventListener('click', function (e) {
-    if (e.target.closest('[data-close]')) closeModal();
-  });
-  /* ESC 也能关 */
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
-  });
-
-  /* 每次进入页面自动弹一次 */
-  var autoShown = false;
-  function autoOpen() {
-    if (autoShown) return;
-    autoShown = true;
-    openModal();
-  }
-  if (document.readyState === 'complete') {
-    setTimeout(autoOpen, 500);
-  } else {
-    window.addEventListener('load', function () { setTimeout(autoOpen, 500); });
-  }
-
-  /* 手动再次打开（菜单 / 金色按钮） */
-  ['sponsorLink', 'featuredSponsor'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      closeMenu();
-      openModal();
-    });
-  });
-
-  /* 图片加载失败提示 */
-  var img = document.getElementById('sponsorImg');
-  img.addEventListener('error', function () {
-    img.style.display = 'none';
-    var fb = img.parentNode.querySelector('.qr-fallback');
-    if (fb) fb.style.display = 'block';
-  });
-
-  /* ---------------- 雪花 ---------------- */
-  var canvas = document.getElementById('snow');
-  var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, flakes = [], rafId = null;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    initFlakes();
-  }
-
-  function initFlakes() {
-    var n = Math.max(30, Math.min(140, Math.round(W * H / 15000)));
-    flakes = [];
-    for (var i = 0; i < n; i++) {
-      flakes.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.7 + 0.6,
-        s: Math.random() * 0.55 + 0.25,
-        d: Math.random() * 0.6 - 0.3,
-        a: Math.random() * 0.5 + 0.25
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.y += f.s;
-      f.x += f.d;
-      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-      if (f.x < -4) f.x = W + 4;
-      if (f.x > W + 4) f.x = -4;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-      ctx.fill();
-    }
-    rafId = requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    } else if (!rafId) {
-      draw();
-    }
-  });
-
-  resize();
-  if (!reduceMotion) {
-    draw();
-  } else {
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
-      ctx.fill();
-    }
-  }
-})();
-</script>
-</body>
-</html>
+<main class="page">
+  <img class="avatar" src="https://i.postimg.cc/YGF1kzV7/Image-1787996545032-703.jpg" alt="wxhn 的头像" width="110" height="110" fetchpri
