@@ -4,6 +4,7 @@
 
 - `avatar.webp` / `avatar.jpg`：首页头像（原 postimg 外链，已转存）
 - `bg.webp`：主页背景图
+- `tip.webp`：赞赏码（菜单「赞赏」弹出）
 - `favicon.png`：站点图标，由头像生成
 - `ycz-*.webp`：学校页原 unsplash 图，已下载转 webp
 - `band.webp`：sofree 页面乐队合影（真图）

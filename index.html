@@ -68,6 +68,14 @@ body:not(.ready) .page *{animation-play-state:paused}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.sub{font-size:13px;margin-bottom:24px}.card{font-size:16px}}
+/* 赞赏弹窗 */
+.tip{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+.tip.open{visibility:visible;opacity:1}
+.tip-card{width:min(300px,100%);padding:14px 14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(14,14,14,.92);box-shadow:0 18px 50px rgba(0,0,0,.6);transform:translateY(8px) scale(.97);transition:transform .22s}
+.tip.open .tip-card{transform:none}
+.tip-card img{display:block;width:100%;height:auto;border-radius:12px;background:#111}
+.tip-note{margin:12px 2px 0;color:rgba(235,235,235,.62);font-size:12px;line-height:1.7;text-align:center;letter-spacing:.2px}
+.tip-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 </style>
 <noscript><style>.splash{display:none}body:not(.ready) .page *{animation-play-state:running}</style></noscript>
 </head>
@@ -79,6 +87,13 @@ body:not(.ready) .page *{animation-play-state:paused}
 </button>
 <div class="bg" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div class="tip" id="tip" role="dialog" aria-modal="true" aria-label="赞赏" aria-hidden="true">
+  <button class="tip-close" id="tipClose" aria-label="关闭">×</button>
+  <div class="tip-card">
+    <img src="img/tip.webp" alt="YUAN 的赞赏码" width="900" height="900" loading="lazy" decoding="async">
+    <p class="tip-note">自愿赞赏，不提供任何商品或服务，感谢支持。</p>
+  </div>
+</div>
 
 <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
 <div class="panel" id="panel">
@@ -86,6 +101,7 @@ body:not(.ready) .page *{animation-play-state:paused}
   <a href="story/">个人故事</a>
   <a href="ycz/">学校</a>
   <a href="Download/">下载</a>
+  <button id="tipBtn">赞赏</button>
   <hr>
   <button id="snowBtn" aria-pressed="true">雪花效果<span class="sw"></span></button>
   <button id="copyBtn">复制页面链接</button>
@@ -126,6 +142,14 @@ mb.addEventListener('click',e=>{e.stopPropagation();menu(!pn.classList.contains(
 document.addEventListener('click',e=>{if(!pn.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);mb.focus()}});
 $('#copyBtn').addEventListener('click',()=>{copy(location.href);menu(false)});
+
+const tip=$('#tip'),tipBtn=$('#tipBtn');
+const tipOpen=o=>{tip.classList.toggle('open',o);tip.setAttribute('aria-hidden',String(!o));if(o)menu(false)};
+tipBtn.addEventListener('click',e=>{e.stopPropagation();tipOpen(true)});
+$('#tipClose').addEventListener('click',()=>tipOpen(false));
+tip.addEventListener('click',e=>{if(e.target===tip)tipOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tip.classList.contains('open'))tipOpen(false)});
+
 
 const cv=$('#snow'),g=cv.getContext('2d'),sb=$('#snowBtn');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
