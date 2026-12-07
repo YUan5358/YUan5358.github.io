@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>沙雕新闻</title>
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="每天一条纯属虚构的沙雕新闻">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:dark;--glass:rgba(0,0,0,.45);--line:rgba(255,255,255,.14);--accent:#ffd166}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:#050505;color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:#050505 radial-gradient(120% 80% at 50% 0%,#1a1d24 0%,#0b0d10 45%,#050505 100%) no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 0%,rgba(255,209,102,.08),transparent 70%)}
+.page{position:relative;display:flex;flex-direction:column;align-items:center;padding:max(6vh,44px) 16px calc(48px + env(safe-area-inset-bottom));min-height:100dvh}
+
+.masthead{width:min(520px,100%);text-align:center;margin-bottom:18px}
+.kicker{font-size:11px;letter-spacing:4px;color:rgba(235,235,235,.5);margin-bottom:8px}
+h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(30px,10vw,42px);font-weight:800;letter-spacing:6px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent);margin:12px 0 10px}
+.meta{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(235,235,235,.45);letter-spacing:1px}
+
+.paper{width:min(520px,100%);border:1px solid var(--line);border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.paper.anim{animation:flip .45s ease}
+@keyframes flip{from{opacity:0;transform:translateY(10px) rotateX(-6deg)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--accent);border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.1);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(23px,6.6vw,29px);line-height:1.42;font-weight:700;letter-spacing:.5px;margin-bottom:14px}
+.sum{font-size:14.5px;line-height:1.85;color:rgba(235,235,235,.78);padding-left:12px;border-left:2px solid rgba(255,209,102,.4);margin-bottom:16px}
+.body p{font-size:14.5px;line-height:1.95;color:rgba(235,235,235,.9);margin-bottom:12px;text-indent:2em}
+.quote{font-size:13.5px;line-height:1.8;color:rgba(235,235,235,.62);border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+.byline{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(235,235,235,.42);margin-top:14px;letter-spacing:.5px}
+
+.actions{width:min(520px,100%);display:flex;gap:10px;margin-top:18px}
+button{flex:1;min-height:52px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:transform .18s,background .22s}
+button:active{transform:scale(.975)}
+@media(hover:hover){button:hover{background:rgba(255,255,255,.12)}}
+button.primary{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.42);color:var(--accent)}
+@media(hover:hover){button.primary:hover{background:rgba(255,209,102,.22)}}
+
+.foot{margin-top:22px;font-size:11.5px;line-height:1.9;color:rgba(235,235,235,.34);text-align:center;max-width:min(520px,100%)}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:rgba(20,20,20,.94);border:1px solid var(--line);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="masthead">
+    <p class="kicker">纯 属 虚 构</p>
+    <h1>沙雕新闻</h1>
+    <div class="rule"></div>
+    <div class="meta"><span id="issue">第 000 期</span><span id="today">2026年1月1日</span></div>
+  </header>
+
+  <article class="paper" id="paper">
+    <span class="tag" id="tag">本地</span>
+    <h2 id="title">正在排版……</h2>
+    <p class="sum" id="sum"></p>
+    <div class="body" id="body"></div>
+    <p class="quote" id="quote"></p>
+    <div class="byline"><span id="reporter">本报记者 佚名</span><span id="source">沙雕新闻</span></div>
+  </article>
+
+  <div class="actions">
+    <button class="primary" id="next">换一条</button>
+    <button id="copy">复制全文</button>
+  </div>
+
+  <p class="foot">本页所有内容均为随机生成，不指向任何真实人物、机构或事件。<br>如有雷同，纯属巧合。</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+// 第 n 期：从 2026-01-01 起算
+const dayIndex = () => {
+  const now = new Date();
+  const start = new Date(2026,0,1);
+  return Math.max(1, Math.floor((now - start)/86400000) + 1);
+};
+const d = new Date();
+$('#issue').textContent = '第 ' + String(dayIndex()).padStart(3,'0') + ' 期';
+$('#today').textContent = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日';
+
+const P = {
+  place:['苏州','南京','上海','杭州','成都','重庆','武汉','西安','广州','长沙','合肥','郑州','昆明','青岛','苏州工业园区','某小区','某高校','某中学'],
+  role:['一男子','一女子','一位大爷','一位大妈','一名大学生','一名初中生','一名程序员','一位外卖小哥','一名保安','一位老师','一位家长','一名主播','一位退休教师','一名小学生','一位理发师'],
+  act:[
+    '用洗衣机洗了三十斤小龙虾',
+    '把电动车骑进了电梯',
+    '在图书馆煮起了火锅',
+    '给自家猫报了一门网课',
+    '用AI替自己写了三封情书',
+    '连续一个月只吃泡面',
+    '把小区健身器材改成了烧烤架',
+    '在楼道里养了一窝鸭子',
+    '用外卖软件点了三次自己',
+    '把共享单车骑上了高架',
+    '用微波炉给手机充电',
+    '在阳台上搭了个小型KTV',
+    '把家里的扫地机器人改装成了巡逻车',
+    '花三个月给楼下的流浪猫做了张身份证',
+    '用快递纸箱搭了一间书房的模型',
+    '在办公室养了一缸水母'
+  ],
+  twist:[
+    '称「只是图个方便」',
+    '本人表示「下次还敢」',
+    '事后称「没想到效果这么好」',
+    '已被邻居投诉三次',
+    '目前已被物业劝离',
+    '围观群众表示已经见怪不怪',
+    '现已将其发展成固定节目',
+    '小区业主群为此吵了八百多条',
+    '同行的一共三人，均已「安全返回」',
+    '当事人称「主要是闲着」'
+  ],
+  org:['某高校后勤处','某市公交集团','某小区物业','某中学教务处','某连锁超市','某互联网公司','某图书馆','某体育馆'],
+  product:['「螺蛳粉味月饼」','「香菜味奶茶」','「自助洗头机」','「防老板监控贴纸」','「会背单词的马桶」','「自动夸人门禁」'],
+  detail:['首日售罄，排队队伍绕了操场三圈','上线三小时被抢空','学生表示「闻着还行，吃着很上头」','工作人员称「我们自己也不敢吃」','目前已接到两百多条投诉与一千多条催补货'],
+  claim:['睡前刷手机有助于放松','每天喝八杯奶茶能提高幸福感','上班摸鱼能延长寿命','大声唱歌可以提升记忆力','冬天少穿点更能锻炼意志'],
+  caveat:['该研究由某奶茶店赞助','样本量为十二人，且全为本实验室成员','目前尚无同行评议','专家提醒「看看就好」'],
+  expert:['「这属于典型的图省事心理」','「建议不要模仿」','「从科学上讲，这并不能解决问题」','「年轻人有活力是好事」','「我们也在研究这件事」'],
+  response:['已第一时间介入了解情况','表示「会加强管理与引导」','回应称「这是个别现象」','强调「不影响正常教学秩序」'],
+  reaction:['「建议全国推广」','「这才是真正的生活」','「我看不懂，但我大受震撼」','「下次记得叫我」','「离谱但合理」'],
+  reporter:['本报记者 王理想','本报记者 李随便','本报记者 张现场','本报记者 陈不惑','本报记者 赵路过']
+};
+
+const HEADLINES = [
+  () => `${pick(P.place)}一${pick(P.role)}${pick(P.act)}，${pick(P.twist)}`,
+  () => `${pick(P.place)}一${pick(P.role)}${pick(P.act)}，${pick(P.twist)}，专家称${pick(P.expert)}`,
+  () => `${pick(P.org)}推出${pick(P.product)}，${pick(P.detail)}`,
+  () => `${pick(P.place)}${pick(P.org)}就「${pick(P.act)}」作出回应：${pick(P.response)}`,
+  () => `研究发现：${pick(P.claim)}，${pick(P.caveat)}`,
+  () => `${pick(P.role)}${pick(P.act)}走红，网友：${pick(P.reaction)}`
+];
+
+const SUBS = [
+  () => `据现场目击者描述，整个过程持续约${pick(['十分钟','半小时','两个小时','一整个下午'])}，期间无人受伤。`,
+  () => `有知情人士透露，这不是第一次了，${pick(['上周刚发生过一次','上个月才被劝过','据说已经成了固定项目'])}。`,
+  () => `事发时正值${pick(['早高峰','午休时间','傍晚','深夜'])}，现场一度聚集了${pick(['十几位','二十多位','三十多位'])}围观群众。`,
+  () => `相关视频在本地群里传开后，不少人表示${pick(P.reaction)}。`
+];
+
+const BODIES = [
+  () => `据了解，当事人表示自己${pick(['只是随手一试','纯粹是闲的','本来没打算认真','想给生活加点乐子'])}，没想到会引起这么大反响。目前相关情况已得到妥善处理，未造成进一步影响。`,
+  () => `附近居民介绍，这一带平时很安静，${pick(['最近才热闹起来','以前从没出过这种事','大家早已习以为常'])}。有邻居称，自己是被${pick(['声音','气味','动静'])}吸引过去的。`,
+  () => `记者在现场看到，${pick(['相关物品已被清理','现场恢复了原样','还留着一点痕迹'])}。${pick(['物业','校方','店家'])}工作人员表示，会加强对该区域的日常巡查。`,
+  () => `对于这一做法，有人认为${pick(['很有创意','实在没必要','可以理解'])}，也有人担心${pick(['安全问题','卫生问题','会不会带坏风气'])}。讨论至今仍在继续。`
+];
+
+const QUOTES = [
+  () => `「${pick(['我们也没想到会这样','说实话挺佩服的','下次记得提前通知我们'])}」——${pick(['一位不愿透露姓名的邻居','现场一位工作人员','目击者'])}说。`,
+  () => `专家表示，${pick(P.expert)}，建议公众${pick(['理性看待','不要轻易尝试','以官方通报为准'])}。`,
+  () => `截至发稿，${pick(['相关话题仍在发酵','当事人已删除原视频','各方尚未作进一步回应'])}。`
+];
+
+const TAGS = ['本地','民生','奇闻','校园','消费','健康','社会','生活'];
+const SOURCES = ['沙雕新闻','沙雕新闻·本地版','沙雕新闻·晚班','沙雕新闻·一线'];
+
+let current = {};
+
+function make(){
+  const title = pick(HEADLINES)();
+  const sum = pick(SUBS)();
+  const paras = [pick(BODIES)(), pick(BODIES)()];
+  const quote = pick(QUOTES)();
+  const reporter = pick(P.reporter);
+  const tag = pick(TAGS);
+  const source = pick(SOURCES);
+
+  current = {title, sum, paras, quote, reporter, tag, source};
+  render();
+}
+
+function render(){
+  const p = $('#paper');
+  p.classList.remove('anim');
+  void p.offsetWidth;
+  p.classList.add('anim');
+
+  $('#tag').textContent = current.tag;
+  $('#title').textContent = current.title;
+  $('#sum').textContent = current.sum;
+  $('#body').innerHTML = current.paras.map(t => `<p>${t}</p>`).join('');
+  $('#quote').textContent = current.quote;
+  $('#reporter').textContent = current.reporter;
+  $('#source').textContent = current.source + ' · ' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+$('#next').addEventListener('click', make);
+$('#copy').addEventListener('click', async () => {
+  const text = `【${current.title}】\n\n${current.sum}\n\n${current.paras.join('\n\n')}\n\n${current.quote}\n\n——${current.source}（纯属虚构）`;
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('已复制，去发群里');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('已复制，去发群里');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); make(); }
+});
+
+make();
+</script>
+</body>
+</html>
